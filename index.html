@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Messenger Pro X - Ultimate v6.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- شاشة البداية -->
+        <div id="splashScreen" class="splash">
+            <div class="splash-content">
+                <div class="splash-logo">💬</div>
+                <h1>Messenger Pro X</h1>
+                <div class="splash-loader"><div class="loader-bar"></div></div>
+                <p class="splash-version">v6.0 | Ultimate Edition</p>
+            </div>
+        </div>
+
+        <!-- شاشة تسجيل الدخول -->
+        <div id="loginScreen" class="screen" style="display:none">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="logo-circle">✨</div>
+                    <h1>مرحباً بك</h1>
+                    <p>تطبيق المحادثات الأكثر تطوراً</p>
+                </div>
+                <div class="login-tabs">
+                    <button class="login-tab active" data-tab="login">تسجيل الدخول</button>
+                    <button class="login-tab" data-tab="signup">حساب جديد</button>
+                </div>
+                <div id="loginForm" class="login-form active">
+                    <input type="text" id="loginEmail" placeholder="البريد الإلكتروني أو اسم المستخدم أو IP">
+                    <input type="password" id="loginPass" placeholder="كلمة المرور">
+                    <button class="btn-primary" id="loginBtn">دخول</button>
+                </div>
+                <div id="signupForm" class="login-form">
+                    <input type="text" id="signupName" placeholder="اسم المستخدم">
+                    <input type="email" id="signupEmail" placeholder="البريد الإلكتروني">
+                    <input type="password" id="signupPass" placeholder="كلمة المرور">
+                    <input type="password" id="signupConfirm" placeholder="تأكيد كلمة المرور">
+                    <button class="btn-primary" id="signupBtn">إنشاء حساب</button>
+                </div>
+                <div class="login-divider"><span>أو</span></div>
+                <button class="btn-secondary" onclick="window.loginAsGuest && window.loginAsGuest()">دخول كزائر</button>
+            </div>
+        </div>
+
+        <!-- الشاشة الرئيسية -->
+        <div id="mainScreen" class="screen main-layout" style="display:none">
+            <!-- Sidebar -->
+            <div id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="user-profile" onclick="window.openProfileModal && window.openProfileModal()">
+                        <div class="user-avatar-large" id="sidebarAvatar"><img id="sidebarAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E"></div>
+                        <div class="user-info-side"><div class="user-name-side" id="sidebarName">المستخدم</div><div class="user-status-side" id="sidebarStatus">🟢 متصل</div></div>
+                    </div>
+                    <button class="sidebar-toggle" onclick="window.toggleSidebar && window.toggleSidebar()">☰</button>
+                </div>
+                <div class="sidebar-search"><input type="text" id="globalSearch" placeholder="🔍 بحث عن مستخدم..."><div id="globalSearchResults" class="global-search-results"></div></div>
+                <div class="sidebar-menu">
+                    <div class="menu-item active" data-view="chats"><span>💬</span> المحادثات</div>
+                    <div class="menu-item" data-view="friends"><span>👥</span> الأصدقاء</div>
+                    <div class="menu-item" data-view="groups"><span>👥</span> المجموعات</div>
+                    <div class="menu-item" data-view="calls"><span>📞</span> المكالمات</div>
+                    <div class="menu-item" data-view="ai"><span>✨</span> Gemini AI</div>
+                    <div class="menu-item" data-view="gifts"><span>🎁</span> الهدايا</div>
+                    <div class="menu-item" data-view="settings"><span>⚙️</span> الإعدادات</div>
+                </div>
+                <div class="sidebar-footer"><div class="menu-item" onclick="window.logout && window.logout()"><span>🚪</span> تسجيل الخروج</div><div class="user-ip" id="userIpDisplay">🌐 IP: جاري التحميل...</div></div>
+            </div>
+
+            <div class="main-content">
+                <div class="main-header"><button class="mobile-menu-btn" onclick="window.toggleSidebar && window.toggleSidebar()">☰</button><div class="header-title" id="headerTitle">المحادثات</div><div class="header-actions"><button class="header-action" onclick="window.openGlobalSearch && window.openGlobalSearch()">🔍</button><button class="header-action" onclick="window.openNotifications && window.openNotifications()">🔔</button></div></div>
+
+                <!-- المحادثات -->
+                <div id="chatsView" class="view-content active"><div id="chatsList" class="chats-list"></div></div>
+
+                <!-- الأصدقاء -->
+                <div id="friendsView" class="view-content">
+                    <div class="search-bar"><input type="text" id="searchFriends" placeholder="🔍 بحث بالاسم أو البريد أو IP..."></div>
+                    <div class="suggestions-section" id="suggestionsSection"><h3>✨ اقتراحات أصدقاء</h3><div id="suggestionsList" class="suggestions-list"></div></div>
+                    <h3>👥 أصدقائي</h3><div id="friendsList" class="friends-list"></div>
+                    <div id="friendRequestsList" class="friend-requests-section"></div>
+                </div>
+
+                <!-- المجموعات -->
+                <div id="groupsView" class="view-content">
+                    <button class="btn-create" onclick="window.createGroup && window.createGroup()">➕ مجموعة جديدة</button>
+                    <div id="groupsList" class="groups-list"></div>
+                </div>
+
+                <!-- المكالمات -->
+                <div id="callsView" class="view-content">
+                    <div class="calls-history"><div class="empty-state">📞 سجل المكالمات فارغ</div></div>
+                </div>
+
+                <!-- AI Gemini -->
+                <div id="aiView" class="view-content">
+                    <div class="ai-header-card"><div class="ai-icon-large">✨</div><h2>Gemini 2.0 Flash</h2><p>اسألني أي شيء - مساعد ذكي بالكامل</p></div>
+                    <div id="geminiMessagesArea" class="gemini-messages"><div class="gemini-welcome"><div class="gemini-welcome-icon">🤖</div><p>مرحباً! أنا Gemini 2.0 Flash، كيف يمكنني مساعدتك؟</p></div></div>
+                    <div class="gemini-input-area"><input type="text" id="geminiInput" placeholder="اسأل Gemini..."><button onclick="window.askGemini && window.askGemini()">إرسال</button></div>
+                </div>
+
+                <!-- الهدايا -->
+                <div id="giftsView" class="view-content">
+                    <div class="gifts-header"><h3>🎁 متجر الهدايا</h3><p>أرسل هدية لأصدقائك</p></div>
+                    <div class="gifts-grid" id="giftsGrid">
+                        <div class="gift-card" data-gift="🎂 كعكة"><div class="gift-emoji">🎂</div><div class="gift-name">كعكة</div><div class="gift-price">10 نقطة</div><button onclick="window.sendGift && window.sendGift('🎂')">إرسال</button></div>
+                        <div class="gift-card" data-gift="💐 ورد"><div class="gift-emoji">💐</div><div class="gift-name">ورد</div><div class="gift-price">15 نقطة</div><button onclick="window.sendGift && window.sendGift('💐')">إرسال</button></div>
+                        <div class="gift-card" data-gift="❤️ قلب"><div class="gift-emoji">❤️</div><div class="gift-name">قلب</div><div class="gift-price">5 نقاط</div><button onclick="window.sendGift && window.sendGift('❤️')">إرسال</button></div>
+                        <div class="gift-card" data-gift="🎁 هدية"><div class="gift-emoji">🎁</div><div class="gift-name">هدية</div><div class="gift-price">20 نقطة</div><button onclick="window.sendGift && window.sendGift('🎁')">إرسال</button></div>
+                        <div class="gift-card" data-gift="🏆 كأس"><div class="gift-emoji">🏆</div><div class="gift-name">كأس</div><div class="gift-price">50 نقطة</div><button onclick="window.sendGift && window.sendGift('🏆')">إرسال</button></div>
+                        <div class="gift-card" data-gift="💎 ماسة"><div class="gift-emoji">💎</div><div class="gift-name">ماسة</div><div class="gift-price">100 نقطة</div><button onclick="window.sendGift && window.sendGift('💎')">إرسال</button></div>
+                    </div>
+                    <div class="gifts-points">⭐ نقاطك: <span id="userPoints">0</span></div>
+                </div>
+
+                <!-- الإعدادات -->
+                <div id="settingsView" class="view-content">
+                    <div class="settings-section"><h3>المظهر</h3><div class="setting-item"><span>🌙 الوضع المظلم</span><label class="switch"><input type="checkbox" id="darkModeToggle" onchange="window.toggleDarkMode && window.toggleDarkMode()"><span class="slider"></span></label></div><div class="setting-item"><span>🎨 الثيم</span><div class="theme-options"><div class="theme-color" data-theme="default"></div><div class="theme-color" data-theme="ocean"></div><div class="theme-color" data-theme="forest"></div><div class="theme-color" data-theme="sunset"></div><div class="theme-color" data-theme="midnight"></div></div></div></div>
+                    <div class="settings-section"><h3>الصوت</h3><div class="setting-item"><span>🔊 أصوات الرسائل</span><label class="switch"><input type="checkbox" id="soundToggle" checked><span class="slider"></span></label></div></div>
+                    <div class="settings-section"><h3>البيانات</h3><div class="setting-item" onclick="window.clearAllData && window.clearAllData()"><span>🗑️ مسح كل البيانات</span></div></div>
+                    <div class="settings-version">الإصدار 6.0 | Messenger Pro X</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة الدردشة -->
+        <div id="chatScreen" class="screen chat-panel" style="display:none">
+            <div class="chat-header">
+                <button class="back-btn" onclick="window.closeChat && window.closeChat()">←</button>
+                <div class="chat-user" onclick="window.openUserInfo && window.openUserInfo()">
+                    <div class="chat-avatar" id="chatAvatar"><img id="chatAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E"></div>
+                    <div><div class="chat-name" id="chatName"></div><div class="chat-status" id="chatStatus"></div></div>
+                </div>
+                <div class="chat-actions">
+                    <button class="chat-action" onclick="window.startRealAudioCall && window.startRealAudioCall()">📞</button>
+                    <button class="chat-action" onclick="window.startRealVideoCall && window.startRealVideoCall()">📹</button>
+                    <button class="chat-action" onclick="window.openChatInfo && window.openChatInfo()">ℹ️</button>
+                </div>
+            </div>
+            <div id="messagesContainer" class="messages-container"><div id="messagesList" class="messages-list"></div></div>
+            <div id="typingIndicator" class="typing-indicator" style="display:none"><span>✏️ جاري الكتابة...</span></div>
+            <div class="message-input-area">
+                <button class="attach-btn" onclick="window.openAttachMenu && window.openAttachMenu()">📎</button>
+                <button class="gif-btn" onclick="window.openGifPicker && window.openGifPicker()">GIF</button>
+                <button class="emoji-btn" onclick="window.toggleChatEmoji && window.toggleChatEmoji()">😊</button>
+                <input type="text" id="messageInput" placeholder="اكتب رسالة..." onkeypress="if(event.key==='Enter') window.sendMessage && window.sendMessage()">
+                <button class="send-btn" onclick="window.sendMessage && window.sendMessage()">➤</button>
+            </div>
+            <div id="chatEmojiPicker" class="emoji-picker" style="display:none"></div>
+            <div id="gifPickerPanel" class="gif-picker" style="display:none"><div class="gif-loading">جاري تحميل GIFs...</div></div>
+            <div id="attachMenu" class="attach-menu" style="display:none"><div onclick="window.uploadPhoto && window.uploadPhoto()">📷 صورة</div><div onclick="window.uploadVideo && window.uploadVideo()">🎥 فيديو</div><div onclick="window.uploadFile && window.uploadFile()">📎 ملف</div><div onclick="window.sendLocation && window.sendLocation()">📍 موقع</div></div>
+        </div>
+
+        <!-- مودال الريأكشن -->
+        <div id="reactionModal" class="reaction-modal" style="display:none">
+            <div class="reaction-container">
+                <div class="reaction-emoji" data-reaction="❤️">❤️</div>
+                <div class="reaction-emoji" data-reaction="👍">👍</div>
+                <div class="reaction-emoji" data-reaction="😂">😂</div>
+                <div class="reaction-emoji" data-reaction="😮">😮</div>
+                <div class="reaction-emoji" data-reaction="😢">😢</div>
+                <div class="reaction-emoji" data-reaction="😡">😡</div>
+                <div class="reaction-emoji" data-reaction="🎉">🎉</div>
+                <div class="reaction-emoji" data-reaction="💀">💀</div>
+            </div>
+        </div>
+
+        <!-- مودال إدارة المجموعة -->
+        <div id="groupManageModal" class="modal" style="display:none">
+            <div class="modal-content group-manage">
+                <h3>👥 إدارة المجموعة</h3>
+                <div class="group-setting-item"><label class="switch"><input type="checkbox" id="groupPublicToggle"><span class="slider"></span></label><span>مجموعة عامة</span></div>
+                <div class="group-setting-item"><label class="switch"><input type="checkbox" id="groupLockedToggle"><span class="slider"></span></label><span>قفل المجموعة (لا يمكن لأحد التحدث)</span></div>
+                <div class="group-setting-item"><label class="switch"><input type="checkbox" id="groupApprovalToggle"><span class="slider"></span></label><span>موافقة admin للانضمام</span></div>
+                <h4>الأعضاء</h4>
+                <div id="groupMembersList" class="group-members-list"></div>
+                <h4>أضف أعضاء جدد</h4>
+                <div class="search-bar"><input type="text" id="groupAddMemberSearch" placeholder="ابحث عن مستخدم..."></div>
+                <div id="groupSearchResults" class="search-results"></div>
+                <button class="btn-primary" onclick="window.closeGroupManage && window.closeGroupManage()">إغلاق</button>
+            </div>
+        </div>
+
+        <!-- مودال البروفايل -->
+        <div id="profileModal" class="modal" style="display:none">
+            <div class="modal-content profile-modal"><div class="profile-header"><div class="profile-avatar-large" id="profileAvatarDisplay"><img id="profileAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E"></div><button class="edit-avatar-btn" onclick="window.uploadProfilePhoto && window.uploadProfilePhoto()">📷 تغيير الصورة</button><h3 id="profileName"></h3><p id="profileEmail"></p><p id="profileIp"></p></div><div class="profile-stats"><div class="stat"><div class="stat-value" id="friendsCount">0</div><div class="stat-label">أصدقاء</div></div><div class="stat"><div class="stat-value" id="groupsCount">0</div><div class="stat-label">مجموعات</div></div></div><button class="btn-primary" onclick="window.closeProfileModal && window.closeProfileModal()">إغلاق</button></div>
+        </div>
+
+        <!-- مودال المكالمات -->
+        <div id="callModal" class="modal" style="display:none">
+            <div class="call-container"><div class="call-avatar" id="callAvatar">📞</div><div class="call-name" id="callName">جاري الاتصال...</div><div class="call-status" id="callStatus">يرن...</div><div class="call-controls"><button class="call-btn end" onclick="window.endCall && window.endCall()">🔴 إنهاء</button></div></div>
+        </div>
+
+        <!-- عناصر الفيديو للمكالمات الحقيقية -->
+        <div id="videoCallContainer" class="video-call-container" style="display:none">
+            <div class="video-controls"><button id="endVideoCallBtn" onclick="window.endVideoCall && window.endVideoCall()">🔴 إنهاء</button><button onclick="window.toggleMute && window.toggleMute()">🎤 كتم</button><button onclick="window.toggleVideo && window.toggleVideo()">📹 إيقاف الفيديو</button></div>
+            <video id="localVideo" autoplay muted playsinline></video>
+            <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+
+        <div id="toast" class="toast"></div>
+        <audio id="messageSound" preload="auto"><source src="data:audio/wav;base64,U3RlYWx0aCBiYXNlNjQgYXVkaW8gZGF0YQ=="></audio>
+        <audio id="notificationSound" preload="auto"><source src="data:audio/wav;base64,U3RlYWx0aCBiYXNlNjQgYXVkaW8gZGF0YQ=="></audio>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
